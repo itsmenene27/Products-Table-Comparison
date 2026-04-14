@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Management</title>
+    <style>
+        /* Base Styling */
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #fff5f7; /* Very light pink background */
+            color: #5d4a4d;
+            padding: 40px; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            color: #d88a9a;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        /* Controls & Buttons */
+        .controls { 
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(216, 138, 154, 0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        button { 
+            background-color: #fce4ec;
+            color: #ad6271;
+            border: 1px solid #f8bbd0;
+            padding: 10px 20px; 
+            border-radius: 25px;
+            cursor: pointer; 
+            margin: 5px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        button:hover { 
+            background-color: #f8bbd0;
+            color: white;
+            transform: translateY(-1px);
+        }
+
+        .method-label { 
+            font-weight: bold; 
+            color: #d88a9a; 
+            background: #fff;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* Table Styling */
+        table { 
+            width: 100%; 
+            max-width: 800px;
+            border-collapse: separate; 
+            border-spacing: 0;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(216, 138, 154, 0.15);
+        }
+
+        th, td { 
+            padding: 16px; 
+            text-align: left; 
+            border-bottom: 1px solid #fce4ec;
+        }
+
+        th { 
+            background-color: #fce4ec; 
+            color: #ad6271;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fff9fa;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Product Inventory</h2>
+    
+    <div class="controls">
+        <button onclick="renderWithInnerHTML()">Reload with innerHTML</button>
+        <button onclick="renderWithDOM()">Reload with DOM Methods</button>
+        <p>Current Method: <span id="currentMethod" class="method-label">None</span></p>
+    </div>
+
+    <table id="productTable">
+        <thead>
+            <tr>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Category</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+
+    <script>
+        const products = [
+            { name: "Mechanical Keyboard", price: "$120", category: "Electronics" },
+            { name: "Organic Green Tea", price: "$15", category: "Grocery" },
+            { name: "Yoga Mat", price: "$25", category: "Fitness" },
+            { name: "Leather Journal", price: "$30", category: "Stationery" },
+            { name: "Wireless Mouse", price: "$45", category: "Electronics" }
+        ];
+
+        const tableBody = document.getElementById('tableBody');
+        const statusText = document.getElementById('currentMethod');
+
+        function renderWithInnerHTML() {
+            let htmlContent = "";
+            products.forEach(product => {
+                htmlContent += `
+                    <tr>
+                        <td>${product.name}</td>
+                        <td>${product.price}</td>
+                        <td>${product.category}</td>
+                    </tr>`;
+            });
+            tableBody.innerHTML = htmlContent;
+            statusText.innerText = "innerHTML";
+        }
+
+        function renderWithDOM() {
+            tableBody.textContent = ""; 
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                const nameCell = document.createElement('td');
+                nameCell.textContent = product.name;
+                const priceCell = document.createElement('td');
+                priceCell.textContent = product.price;
+                const categoryCell = document.createElement('td');
+                categoryCell.textContent = product.category;
+
+                row.appendChild(nameCell);
+                row.appendChild(priceCell);
+                row.appendChild(categoryCell);
+                tableBody.appendChild(row);
+            });
+            statusText.innerText = "Direct DOM Methods";
+        }
+    </script>
+</body>
+</html>
